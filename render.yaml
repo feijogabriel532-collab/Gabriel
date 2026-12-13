@@ -1,0 +1,25 @@
+# ---------------------------------------------------------------
+# Render Blueprint: cria o SITE e o BANCO juntos e ja liga os dois.
+# No Render: New + -> Blueprint -> escolher este repositorio -> Apply
+# ---------------------------------------------------------------
+services:
+  - type: web
+    name: pedeai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pedeai-db
+          property: connectionString
+      - key: NODE_VERSION
+        value: 20.11.1
+
+databases:
+  - name: pedeai-db
+    plan: free
+    databaseName: pedeai
+    user: pedeai

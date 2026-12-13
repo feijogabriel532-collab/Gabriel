@@ -1,0 +1,9 @@
+{
+  "name": "pedeai",
+  "version": "4.0.0",
+  "description": "PedeAi - delivery multi-loja: cliente, cadastro da loja e painel de pedidos",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.19.2", "pg": "^8.11.5" }
+}
